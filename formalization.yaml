@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "Frankl's union-closed sets conjecture for families with at most 78 members"
+  description: >-
+    A Lean formalization of the 78-member bounded case of Frankl's conjecture
+    with unrestricted support size. The development uses a normalization of
+    minimal counterexamples, trace and fibre bounds, and exact finite case
+    eliminations. It is not a proof of the full conjecture or a claimed
+    numerical world record.
+  authors: ["Kaibo Wang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Kaibo Wang"]
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05D05", "05A05"]
+sources:
+  - title: "The union-closed sets conjecture for families with at most 78 members"
+    authors: ["Kaibo Wang"]
+    id: "10.5281/zenodo.24982313"
+    type: preprint
+    location: "https://doi.org/10.5281/zenodo.24982313"
+    relationship: formalizes
+  - title: "The journey of the union-closed sets conjecture"
+    authors: ["Henning Bruhn", "Oliver Schaudt"]
+    id: "10.1007/s00373-014-1515-0"
+    type: article
+    relationship: background
+  - title: "A computer-assisted lower bound of 401 sets for a counterexample to Frankl's conjecture"
+    authors: ["C. D. Long"]
+    location: "https://hexagonmath.org/pdf/2612.01184v6"
+    type: preprint
+    relationship: background
+    note: "The numerical bound reported there is stronger; this project claims formalization of the 78-member result only."
+related_formalizations: []
+status:
+  scope: >-
+    The compared theorem quantifies over any type with decidable equality
+    and a finite family of distinct finite subsets. It assumes binary union
+    closure, a nonempty member and cardinality at most 78. The unrestricted
+    conjecture is not formalized. The original V54 build was reported successful
+    under Lean 4.19.0; the present migration to Lean 4.37.1 has not yet been built.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "AI-assisted exploration, Lean proof development, manuscript preparation, and mechanical port; Lean and Mathlib used in historical verification."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based; exact amount not tracked"
+        hardware: "not tracked for the original proof"
+      prompting_notes: "Iterative development and proof checking; exact model variants and original prompt history not specified in the available source."
+  spend_usd: "not tracked"
+  notes: "The original source includes build and kernel replay reports. The migration has not yet passed Lean or Comparator; the counts above are from a source scan and not a new machine verification."
+fidelity:
+  divergences: "No intended mathematical statement changes. Module visibility and library pins changed for Palomar; fresh compilation and independent checks are pending."
+review:
+  status: self-assessed
+  reviewers: []
+  notes: "No independent human review or independent kernel validation is claimed. Historical replay used the same Lean kernel as the original build. Current migration not yet verified."
+alignment:
+  namespace: "PalomarFrankl"
+  statements:
+    - source: "The main theorem (at most 78 members)"
+      lean: "PalomarFrankl.frankl78"
+      module: "Solution"
+      status: "other"
+      note: "Exact expanded statement of original frankl78_expanded; port pending fresh verification."
+acknowledgements: "Lean, Mathlib, OpenAI ChatGPT, and the Palomar starter template."

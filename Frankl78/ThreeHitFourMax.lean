@@ -247,7 +247,7 @@ theorem four_max_support_v20 {K P : Family α} {W : Finset α}
       have hh := hfreq b hbI
       omega
     have hjoin : ((T∪V)∩W).card=2 := by
-      have he : (T∪V)∩W=(T∩W)∪(V∩W) := by ext b; simp; tauto
+      have he : (T∪V)∩W=(T∩W)∪(V∩W) := by ext b; simp <;> tauto
       have hd : Disjoint (T∩W) (V∩W) := by
         apply Finset.disjoint_left.mpr
         intro b hb hv
@@ -259,7 +259,7 @@ theorem four_max_support_v20 {K P : Family α} {W : Finset α}
       rw [he,Finset.card_union_of_disjoint hd,hprT,hprV]
     have hmiss := rank_complement_v48 W (T∪V)
     have htrace : traceRankV48 W (T∪V)=2 := by
-      have he : W.filter (fun b=>b∈T∪V)=(T∪V)∩W := by ext b; simp; tauto
+      have he : W.filter (fun b=>b∈T∪V)=(T∪V)∩W := by ext b; simp <;> tauto
       unfold traceRankV48; rwa [he]
     rcases hj T (hG (hAG hT)) V (hG (hAG hV)) with h|⟨B,hB,hp⟩
     · omega

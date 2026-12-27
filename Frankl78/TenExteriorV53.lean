@@ -139,7 +139,7 @@ theorem exterior (R : Root F) (hj : R.j=2) (hh : R.h=28)
       rcases Finset.mem_insert.mp (ih (Finset.Subset.trans (Finset.subset_insert _ _) hs)) with h|h
       · simpa [Finset.insert_union,h] using h1
       have h2 := R.minimal.1.1 _ (Finset.mem_filter.mp h1).1 _ (Finset.mem_filter.mp h).1
-      have he : insert x S ∪ W = insert x W ∪ (S∪W) := by ext; simp;tauto
+      have he : insert x S ∪ W = insert x W ∪ (S∪W) := by ext; simp <;> tauto
       rw [he]
       exact Finset.mem_filter.mpr ⟨h2,Finset.mem_union_left _ (Finset.mem_filter.mp h1).2⟩
   have hpc : P.powerset.card ≤ (insert W H).card := by

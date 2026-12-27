@@ -14,8 +14,8 @@ theorem quad_union_defect_v49 {A B C : Finset α}
   have h1 := Finset.card_union_add_card_inter C A
   have h2 := Finset.card_union_add_card_inter C B
   have h3 := Finset.card_union_add_card_inter (C ∩ A) (C ∩ B)
-  have hu : (C ∩ A) ∪ (C ∩ B) = C ∩ (A ∪ B) := by ext; simp; tauto
-  have hi : (C ∩ A) ∩ (C ∩ B) = C ∩ (A ∩ B) := by ext; simp; tauto
+  have hu : (C ∩ A) ∪ (C ∩ B) = C ∩ (A ∪ B) := by ext; simp <;> tauto
+  have hi : (C ∩ A) ∩ (C ∩ B) = C ∩ (A ∩ B) := by ext; simp <;> tauto
   rw [hu,hi] at h3
   have h4 : (C ∩ (A ∪ B)).card < C.card := by
     apply Finset.card_lt_card

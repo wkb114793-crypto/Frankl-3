@@ -81,7 +81,7 @@ theorem missing {A Y : Family α} {J : Finset α}
   have hp : p∈J := by simp [he]
   have hq : q∈J := by simp [he]
   have hr : r∈J := by simp [he]
-  have he' : J={p,r,q} := by rw [he]; ext i;simp;tauto
+  have he' : J={p,r,q} := by rw [he]; ext i;simp <;> tauto
   have heqr : ({r,q}:Finset α)={q,r} := by ext; simp [or_comm]
   have hq' := (three_cap hy hpq hpr hqr he).trans (hf q hq)
   have hr' := (three_cap hy hpr hpq hqr.symm he').trans (hf r hr)

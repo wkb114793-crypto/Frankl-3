@@ -1495,7 +1495,7 @@
       "original": "Frankl78/QuadDiameterV49.lean",
       "migrated": "Frankl78/QuadDiameterV49.lean",
       "sha256_original": "6bbdfd4730f85d26d3a60664324d2b5e2d4f34aae3db0a5c5caf583126aeec41",
-      "sha256_migrated": "4cb45d7ec22e810c7842d07b9d5466254af61c840bd1f3e959c7ddbc7a1be4a3"
+      "sha256_migrated": "0d057594a97ade7d5f726eff28ccb85d66968ceac71a028baa81dafbe1a02eed"
     },
     {
       "original": "Frankl78/QuadDoubleV51.lean",
@@ -2071,7 +2071,7 @@
       "original": "Frankl78/TenExteriorV53.lean",
       "migrated": "Frankl78/TenExteriorV53.lean",
       "sha256_original": "a49348f4b87c020055626d38e14197997a7982151536915a91b28e84162c9367",
-      "sha256_migrated": "d954049fdc3cf643016a699264d192af3f268df1d2e5287d0566096fb23b2691"
+      "sha256_migrated": "7e12493893b7907f36c13777d22e40918626cfef8a86df53fd8c30b816157375"
     },
     {
       "original": "Frankl78/TenFibreV51.lean",
@@ -2125,7 +2125,7 @@
       "original": "Frankl78/TenMissingV53.lean",
       "migrated": "Frankl78/TenMissingV53.lean",
       "sha256_original": "f64474e5e17df76496656f5d7581993def56270b95f87c568343a4ae006e3ad7",
-      "sha256_migrated": "bb5c4554902854162dbddef50db6f4239edd4f00157f2599553c9fefd9161797"
+      "sha256_migrated": "8fe62eeed449252333e2a04f386917a03080aa89518262ab0624bedfdb153280"
     },
     {
       "original": "Frankl78/TenNearV50.lean",
@@ -2425,7 +2425,7 @@
       "original": "Frankl78/ThreeHitFourMax.lean",
       "migrated": "Frankl78/ThreeHitFourMax.lean",
       "sha256_original": "6697ca7dcd7d1c6d50384dcd08a6505640afcac3137a0e6ab9271da95944a1c8",
-      "sha256_migrated": "d6395c4a608cb3bf71945938b3c96a3967616d72886f63c8689bac8658c6ae3b"
+      "sha256_migrated": "21074849bdb1f7ee302edd83ab29c9fa07c7df1294617a975f61fc17afd99b8f"
     },
     {
       "original": "Frankl78/ThreeHitMain.lean",
@@ -2725,7 +2725,7 @@
       "original": "Frankl78/TwoHitCrown.lean",
       "migrated": "Frankl78/TwoHitCrown.lean",
       "sha256_original": "693292302e90f9926f27c8b40e7d609de0fcd76a3b2eaebfdc66172b03e43cb8",
-      "sha256_migrated": "fd8b8fdf6120b1ffb7adea54f8cf111bb817f04323ff051c658daa339dd332ed"
+      "sha256_migrated": "ff723598505745c1e1579bdbf1f7b265fc9fdc5b1fddb6459dd9bade667dabef"
     },
     {
       "original": "Frankl78/TwoOffsetGeometry.lean",
@@ -2842,6 +2842,10 @@
     {
       "run": 52066372062,
       "reason": "Master.lean line 420: explicitly beta-reduce (fun T => insert b T) T before rewriting hu. Same mathematical statement and premises."
+    },
+    {
+      "run": 52066998764,
+      "local_candidate": "Apply tauto only to remaining goals after simp at seven occurrences."
     }
   ]
 }

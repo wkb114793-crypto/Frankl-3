@@ -168,7 +168,7 @@ theorem crownish_anchor_bound_v13 {K : Family α} {W C : Finset α}
       exact le_trans (freq_mono (Finset.erase_subset _ _) b) (hcap b (Finset.mem_sdiff.mp hb).1)
     · have he : W\C=∅ := Finset.not_nonempty_iff_eq_empty.mp h0
       simp [he,coveredRows]
-  have hw : (W∩C) ∪ (W\C)=W := by ext b; simp; tauto
+  have hw : (W∩C) ∪ (W\C)=W := by ext b; simp <;> tauto
   have he := coverUnionV13 G (W∩C) (W\C)
   rw [hw] at he
   have hs := Finset.card_union_add_card_inter (coveredRows G (W∩C)) (coveredRows G (W\C))

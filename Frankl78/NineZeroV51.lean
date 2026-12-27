@@ -72,7 +72,7 @@ theorem nine_zero_rank_v51 (R : Root F) {Z : Family α} {M : Finset α}
   have hq := tail_quad_square_v51 hu hm h9
   have hD : 4≤∑ A∈Z,(A.card-5) := by
     have h := Finset.single_le_sum (f:=fun A : Finset α=>A.card-5) (fun _ _=>Nat.zero_le _) hm
-    dsimp only at h
+    change M.card - 5 ≤ ∑ D ∈ Z, (D.card - 5) at h
     omega
   obtain ⟨ha,hb,hN,hD'⟩ := nine_tail_arith_v51 _ _ _ _ (by omega) ht hq hD (by omega)
   have hsmall : ∀ X∈Z,X≠M → X.card≤5 := by
@@ -80,7 +80,9 @@ theorem nine_zero_rank_v51 (R : Root F) {Z : Family α} {M : Finset α}
     have hd := Finset.sum_erase_add Z (fun A:Finset α=>A.card-5) hm
     have hh := Finset.single_le_sum (f:=fun A:Finset α=>A.card-5)
       (fun _ _=>Nat.zero_le _) (Finset.mem_erase.mpr ⟨hx,hX⟩)
-    dsimp only at hh hd
+    change X.card - 5 ≤ ∑ D ∈ Z.erase M, (D.card - 5) at hh
+    change (∑ D ∈ Z.erase M, (D.card - 5)) + (M.card - 5) =
+      ∑ D ∈ Z, (D.card - 5) at hd
     omega
   obtain ⟨X,hX,hY,hXY,hn⟩ := Finset.one_lt_card.mp
     (show 1<(Z.filter (fun A=>5≤A.card)).card by omega)

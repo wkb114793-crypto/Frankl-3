@@ -32,7 +32,7 @@ theorem z8_75 (R : Root F) {Z : Family α} {M : Finset α}
   have hq := eight_quad_square_v51 hu hm h8
   have hD : 3≤∑ A∈Z,(A.card-5) := by
     have h := Finset.single_le_sum (f:=fun A : Finset α=>A.card-5) (fun _ _=>Nat.zero_le _) hm
-    dsimp only at h
+    change M.card - 5 ≤ ∑ D ∈ Z, (D.card - 5) at h
     omega
   have := z8_arith75 _ _ _ _ (by omega) ht hq hD
   split <;> omega

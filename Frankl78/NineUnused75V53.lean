@@ -67,7 +67,8 @@ theorem rank75 {H K Z : Family α} {V : Finset α}
           (Finset.mem_sdiff.mp (Finset.mem_erase.mp hD).2).1).1)
       rw [Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at h
       have hs' := Finset.sum_erase_add (H\K) (fun D=>(A D).card) hQ'
-      dsimp only at hs'
+      change (∑ D ∈ (H \ K).erase Q, (A D).card) + (A Q).card =
+        ∑ D ∈ H \ K, (A D).card at hs'
       rw [hzero Q hxQ] at hs'
       omega
     have hlow : Z.card-18≤∑ D∈K,(A D).card := by

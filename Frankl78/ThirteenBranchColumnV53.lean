@@ -18,7 +18,8 @@ theorem thirteen_short_branch_v53 {B C : Family α} {r k : ℕ}
     have := Finset.card_union_le A T
     have := hs T h
     have := hB _ h'
-    exact Finset.mem_filter.mpr ⟨h',by omega⟩
+    have hcard : (A ∪ T).card = 11 := by omega
+    exact Finset.mem_filter.mpr ⟨h', hcard⟩
   have hd : ∀ T∈C.filter (fun T=>A∪T∈B),Disjoint A T := by
     intro T ht
     obtain ⟨h,h'⟩ := Finset.mem_filter.mp ht

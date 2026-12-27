@@ -57,7 +57,7 @@ theorem ten_zero (R : Root F) {Z : Family α} {M : Finset α}
   have hq := tail_quad_square_v51 hu hm h9
   have hD : 5≤∑ A∈Z,(A.card-5) := by
     have h := Finset.single_le_sum (f:=fun A : Finset α=>A.card-5) (fun _ _=>Nat.zero_le _) hm
-    dsimp only at h
+    change M.card - 5 ≤ ∑ D ∈ Z, (D.card - 5) at h
     omega
   have ha := integer_tangent_v49 (crownTriplesV22 Z).card 10
   have ha' := integer_tangent_v49 (crownTriplesV22 Z).card 11

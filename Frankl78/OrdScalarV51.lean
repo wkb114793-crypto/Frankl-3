@@ -63,7 +63,7 @@ theorem no_flat_five_v51 (R : Root F) (hn : 12≤(activeGround F).card)
     have hm : A∈ordinaryResidual F := Finset.mem_sdiff.mpr ⟨hf,hcut⟩
     have hu := Finset.single_le_sum (f:=fun A : Finset α=>A.card-5)
       (fun _ _=>Nat.zero_le _) hm
-    dsimp only at hu
+    change A.card - 5 ≤ ∑ D ∈ ordinaryResidual F, (D.card - 5) at hu
     exact ⟨hf,by omega⟩
   obtain ⟨A,hA,D,hD,hne⟩ := Finset.one_lt_card.mp hs
   obtain ⟨ha',ha5⟩ := hh A hA

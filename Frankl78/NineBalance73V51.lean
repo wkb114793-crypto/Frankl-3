@@ -63,7 +63,7 @@ theorem balance {Y Z : Family α} {M J : Finset α} {b g : ℕ} (hm : M.card=9)
         have hcard : Y.card=∑ U∈I,(W U).card := Finset.card_eq_sum_card_fiberwise hproj
         have hc := Finset.card_erase_add_one hS
         have hsum := Finset.sum_erase_add I (fun U=>(W U).card) hS
-        dsimp only at hsum
+        change (∑ U ∈ I.erase S, (W U).card) + (W S).card = ∑ U ∈ I, (W U).card at hsum
         have hle : (∑ U∈I.erase S,(W U).card) ≤ ∑ _U∈I.erase S,(5:ℕ) :=
           Finset.sum_le_sum (fun U hU=>(hw U (Finset.mem_erase.mp hU).2).trans hg5'.le)
         rw [Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at hle

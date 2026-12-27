@@ -50,7 +50,7 @@ theorem bonus {Y Z : Family α} {M : Finset α} {b : ℕ} (hm : M.card=9)
       by_cases h : M=B
       · subst B; simp [hm]
       have he := congrArg (fun S=>S∩M) (Finset.mem_filter.mp hB).2
-      dsimp only at he
+      change (B ∪ T) ∩ M = (M ∪ T) ∩ M at he
       rw [Finset.union_inter_distrib_right,Finset.inter_eq_left.mpr
           (hsub B (Finset.mem_filter.mp hB).1),Finset.inter_eq_right.mpr Finset.subset_union_left] at he
       have hle := Finset.card_union_le B (T∩M)
@@ -93,7 +93,7 @@ theorem zextra (R : Root F) {Z : Family α} {M : Finset α}
   have hq := tail_quad_square_v51 hu hm h9
   have hD : 4≤∑ A∈Z,(A.card-5) := by
     have h := Finset.single_le_sum (f:=fun A : Finset α=>A.card-5) (fun _ _=>Nat.zero_le _) hm
-    dsimp only at h
+    change M.card - 5 ≤ ∑ D ∈ Z, (D.card - 5) at h
     omega
   have ha := integer_tangent_v49 (crownTriplesV22 Z).card 10
   have ha' := integer_tangent_v49 (crownTriplesV22 Z).card 8

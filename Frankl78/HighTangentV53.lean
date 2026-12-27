@@ -60,7 +60,8 @@ theorem high_quad_tan_v53 (R : Root F) (hspan : R.k≤R.h+4)
   have h2 := congrArg (fun x=>x*C.card) (show R.k-n+n=R.k by unfold n; omega)
   have h3 := Nat.mul_le_mul_right C.card hk'
   have h4 : (12*n+8*(2*i+1))*C.card ≤ (156+5*a)*C.card+2*n*(i*(i+1))+Q := by
-    dsimp only at h1 h2
+    change (G.card + n) * C.card = 2 * R.k * C.card at h1
+    change (R.k - n + n) * C.card = R.k * C.card at h2
     nlinarith only [h1,h2,h3,hw]
   exact h4
 
@@ -110,7 +111,8 @@ theorem high_pent_tan_v53 (R : Root F) (hspan : R.k≤R.h+4)
   have h2 := congrArg (fun x=>x*C.card) (show R.k-n+n=R.k by unfold n; omega)
   have h3 := Nat.mul_le_mul_right C.card hk'
   have h4 : (16*n+10*(2*i+1))*C.card ≤ (269+4*a)*C.card+2*n*(i*(i+1))+Q := by
-    dsimp only at h1 h2
+    change (G.card + n) * C.card = 2 * R.k * C.card at h1
+    change (R.k - n + n) * C.card = R.k * C.card at h2
     nlinarith only [h1,h2,h3,hw]
   have hh := Nat.mul_le_mul_left (n-11) h4
   rw [Nat.mul_add _ _ Q] at hh

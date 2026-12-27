@@ -175,7 +175,7 @@ theorem z75 (R : Root F) {Z : Family α} {M : Finset α}
   have hq := tail_quad_square_v51 hu hm h9
   have hD : 4≤∑ A∈Z,(A.card-5) := by
     have h := Finset.single_le_sum (f:=fun A : Finset α=>A.card-5) (fun _ _=>Nat.zero_le _) hm
-    dsimp only at h
+    change M.card - 5 ≤ ∑ D ∈ Z, (D.card - 5) at h
     omega
   have := arith75 _ _ _ _ (by omega) ht hq hD
   omega

@@ -20,9 +20,13 @@ theorem positive_iff (n j h k g w r a b B : Nat) :
     (n,j,h,k,g,w,r) ∈ positiveKeys ∧
       a = h+j-n-r ∧ b = w-n-r ∧ B = 2*k-n-a-b-r := by
   rw [exact_domain]
-  simp only [positiveKeys,List.mem_filter,decide_eq_true_eq,joint]
-  change (1 ≤ r ∧ _) ↔ (_ ∧ 1 ≤ r) ∧ _
-  tauto
+  simp only [positiveKeys, List.mem_filter, joint]
+  constructor
+  · rintro ⟨hr, hk, heqs⟩
+    exact ⟨⟨hk, decide_eq_true (show 0 < r from hr)⟩, heqs⟩
+  · rintro ⟨⟨hk, hr⟩, heqs⟩
+    have hp : 0 < r := of_decide_eq_true hr
+    exact ⟨hp, hk, heqs⟩
 
 noncomputable def anchorKey {F : Family α} (R : Root F) (y : α) : Key :=
   ((activeGround F).card,R.j,R.h,R.k,if R.j=0 then 0 else R.g,

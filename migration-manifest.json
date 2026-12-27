@@ -229,7 +229,7 @@
       "original": "Frankl78/CrownRemainingV48.lean",
       "migrated": "Frankl78/CrownRemainingV48.lean",
       "sha256_original": "7dd79a858c667a144c2c71cbcff2954967073419e288e102f203c5e6af8c5d8e",
-      "sha256_migrated": "87d066d06bc172e125bf7c5a73e8f327b1350f18c6c2e2e02e22afeb5b3978ce"
+      "sha256_migrated": "b7238405ae135d5664223fc08c35262afb79ef7e7f8240ff368f196fa24bccaa"
     },
     {
       "original": "Frankl78/CrownScreenV48.lean",
@@ -1975,7 +1975,7 @@
       "original": "Frankl78/TailSixV50.lean",
       "migrated": "Frankl78/TailSixV50.lean",
       "sha256_original": "2a5acaa9719eada57d8b4f8dcf89a28a091174b15cc03e9dd58019976692c99a",
-      "sha256_migrated": "c4f1b1e22d53df2c9010c4f875f302c8edc47c60a4be446a8451559351ea6277"
+      "sha256_migrated": "942a28a172f2ddc1b3e7a62084f6d912f399536f02cbd6e7c21e9ebb8ef673b0"
     },
     {
       "original": "Frankl78/TargetV20Checked.lean",

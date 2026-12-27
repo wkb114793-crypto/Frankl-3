@@ -71,7 +71,13 @@ theorem tail_six_v50 (R : Root F) {T : Family α} (hsub : T ⊆ F) (hU : UC T)
     · intro x hx
       obtain ⟨hxM,hxT⟩ := Finset.mem_filter.mp hx
       have h := Finset.card_erase_add_one hxM
-      exact Finset.mem_erase.mpr ⟨fun e=>by rw [e] at h;omega,Finset.mem_filter.mpr ⟨hxT,by omega⟩⟩
+      change M.erase x ∈ H.erase M
+      have hne : M.erase x ≠ M := by
+        intro e
+        rw [e] at h
+        omega
+      have hcard : 5 ≤ (M.erase x).card := by omega
+      exact Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨hxT, hcard⟩⟩
     · exact fun _ hx _ hy e => crown_erase_injective M (Finset.mem_filter.mp hx).1
         (Finset.mem_filter.mp hy).1 e
   have := Finset.card_erase_add_one hm

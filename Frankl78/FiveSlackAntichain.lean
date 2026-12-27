@@ -24,7 +24,8 @@ theorem saturated_incoming_v17 {A : Family α} {J : Finset α} {Q : α→Finset 
     unfold chargeV17 at heq
     omega
   apply Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
-  simpa [traceRankV17] using hcard.symm.le
+  change traceRankV17 J B ≤ (incomingV17 A J Q B).card
+  exact hcard.symm.le
 
 /-- Rank four with equality would force its four rank-three predecessors.
 Any further rank-two row below it violates a column budget. -/

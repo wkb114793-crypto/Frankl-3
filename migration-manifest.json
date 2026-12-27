@@ -583,7 +583,7 @@
       "original": "Frankl78/FiveSlackAntichain.lean",
       "migrated": "Frankl78/FiveSlackAntichain.lean",
       "sha256_original": "d56167e40ba4855be3a92aa618358167f3cc896c00532b8b9530f43276b5a6cd",
-      "sha256_migrated": "04b68ba956521b91829bec9ebd50767738a89c9d52ba05a25a33c74237074fa9"
+      "sha256_migrated": "a1d865017ef83a8698b59214503ff017840607b7438c752460ee6ffcaccbab17"
     },
     {
       "original": "Frankl78/FiveSlackCharge.lean",
@@ -2850,6 +2850,10 @@
     {
       "run": 52068574623,
       "reason": "Make the full-trace branch use the explicit fibre cardinalities"
+    },
+    {
+      "run": 52068886157,
+      "reason": "Use the definitional form of the incoming-cardinality goal directly in saturated_incoming_v17."
     }
   ]
 }

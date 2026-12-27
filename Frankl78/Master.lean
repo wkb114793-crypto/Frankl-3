@@ -417,7 +417,10 @@ theorem root_strict_power_bound {F : Family α} (R : Root F) : R.h < 2^R.d := by
               have hi : x ∈ insert b T ∩ V := Finset.mem_inter.mpr ⟨hx,hvT ht⟩
               rw [← hproj] at hi
               exact (Finset.mem_inter.mp hi).1
-        exact Finset.mem_filter.mpr ⟨hu ▸ hU,by simp⟩
+        refine Finset.mem_filter.mpr ⟨?_, by simp⟩
+        change insert b T ∈ H
+        rw [← hu]
+        exact hU
       · intro T hT U hU he
         have ht := (Finset.mem_filter.mp hT).2
         have hu := (Finset.mem_filter.mp hU).2

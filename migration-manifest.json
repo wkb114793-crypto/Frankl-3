@@ -1003,7 +1003,7 @@
       "original": "Frankl78/Master.lean",
       "migrated": "Frankl78/Master.lean",
       "sha256_original": "1dccf6928371cc741df0681a69c7f8704d354c9f09c48502c3c3b286dd026aad",
-      "sha256_migrated": "ec2ef3bcd62a5aadbb3a8de08a04c5482ee574fdda992a5d6632a20fdb06c41e"
+      "sha256_migrated": "e9e3ec6db0c8108e2304b23557fdef0db932eab1561a5f12ce84bdc22fe9c1c6"
     },
     {
       "original": "Frankl78/MasterScalar.lean",
@@ -2838,6 +2838,10 @@
         "Finset.insert_inter_of_not_mem": 3,
         "Finset.not_mem_erase": 6
       }
+    },
+    {
+      "run": 52066372062,
+      "reason": "Master.lean line 420: explicitly beta-reduce (fun T => insert b T) T before rewriting hu. Same mathematical statement and premises."
     }
   ]
 }

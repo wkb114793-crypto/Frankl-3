@@ -625,7 +625,7 @@
       "original": "Frankl78/FourTraceBridge.lean",
       "migrated": "Frankl78/FourTraceBridge.lean",
       "sha256_original": "00aa33ec13d70c9cd626436af4419bf72e497ea7b7e1265c37be5e26b316bdc0",
-      "sha256_migrated": "180fe036d86c2c8448f93e3d4a1c36a4e8bb6d077ae03e21f84dbcaab8a64016"
+      "sha256_migrated": "3272b39e5a9edb448a0cedf7fb9e74510a31bebec8448d365d9188e4ff32b497"
     },
     {
       "original": "Frankl78/FourVariableV49.lean",
@@ -2846,6 +2846,10 @@
     {
       "run": 52066998764,
       "local_candidate": "Apply tauto only to remaining goals after simp at seven occurrences."
+    },
+    {
+      "run": 52068574623,
+      "reason": "Make the full-trace branch use the explicit fibre cardinalities"
     }
   ]
 }

@@ -273,7 +273,9 @@ theorem unselected_edge_four_v16 {A : Family α} {I : Finset α}
     have hs := Finset.card_le_card (hsource hn)
     simp only [if_neg he]
     by_cases hf : insert i T=Finset.univ
-    · simpa [hf] using hs
+    · rw [if_pos hf]
+      change W.card ≤ (traceFibre4 U l T).card
+      exact hs
     · have hn' : (insert i T).Nonempty := by simp
       have hh := proper_trace4_count_bound hI hQ ha hl hn' hf
       simp only [if_neg hf]

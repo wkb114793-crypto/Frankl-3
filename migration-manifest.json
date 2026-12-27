@@ -145,7 +145,7 @@
       "original": "Frankl78/CrownDomainV48.lean",
       "migrated": "Frankl78/CrownDomainV48.lean",
       "sha256_original": "5b4c32c852a916790dc0b61f43356df002ac70062febd0f2717a2109e0c1eb25",
-      "sha256_migrated": "d49e387439bc9ac8d037a38b3c6aac320c871cdc96355daf23bb04ef1019040e"
+      "sha256_migrated": "81c2da2a0919f2f45ab0b31e11b4ced75348e2438d815ff9ca8b557a41ade8fb"
     },
     {
       "original": "Frankl78/CrownGeometry.lean",
@@ -601,7 +601,7 @@
       "original": "Frankl78/Foundations.lean",
       "migrated": "Frankl78/Foundations.lean",
       "sha256_original": "2cc31cd8fdabe98e04668c4fd68e923d525826970811bf73a678692c9c53579a",
-      "sha256_migrated": "8864842cb6ef76306a47c3a35e484ee9d2a21133cb703b26abb3bca00c3d6d6f"
+      "sha256_migrated": "48b0ea1caca95a2ef2cd6574a0ad85117ae43c7f8d70dcd2e5d16ffce793ec41"
     },
     {
       "original": "Frankl78/FourFCV49.lean",
@@ -2407,7 +2407,7 @@
       "original": "Frankl78/ThreeCommonScalarV48.lean",
       "migrated": "Frankl78/ThreeCommonScalarV48.lean",
       "sha256_original": "20748033a3a198cfdd6935fcb12429799182f3c3e5a919bfb61f8ff26592e565",
-      "sha256_migrated": "0448992ea8f112fc9164c3c25b95da82129e876addd3e2b433a2bd25d93482ad"
+      "sha256_migrated": "2bca602ea76f14e0f9a2605bcb70d6d8be8a349b57595655ad2afc177619cbd8"
     },
     {
       "original": "Frankl78/ThreeHitBridge.lean",
@@ -2804,6 +2804,16 @@
       "migrated": "Frankl78/ZeroTraceV50.lean",
       "sha256_original": "5d26999b1ef509a108e51513a87f90718b8aa761180560b24dfc682752a24855",
       "sha256_migrated": "1ed58bc56c61a8f1e41c4f498a997c722902479cb0a81e23ee42e4ec3a0619bf"
+    }
+  ],
+  "compatibility_fixes": [
+    {
+      "files": [
+        "Frankl78/CrownDomainV48.lean",
+        "Frankl78/Foundations.lean",
+        "Frankl78/ThreeCommonScalarV48.lean"
+      ],
+      "reason": "Lean 4.37.1 error log run 52065472805: obsolete alias, explicit beta reduction before rewrite, and expose helpers used in public definitions. CrownDomain change is proactive; no theorem signature changed."
     }
   ]
 }

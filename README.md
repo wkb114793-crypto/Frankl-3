@@ -12,7 +12,7 @@ The unrestricted conjecture and any claim of a numerical record are outside scop
 
 The mechanical import closure comprises 467 original Lean files; the migration
 adds module headers, public imports and exposed public sections, and relocates
-Check78 to the library. Original proof bodies are retained verbatim. Historical
+Check78 to the library. Original proof bodies were retained by the initial conversion; the first compatibility repair removes an obsolete alias, makes a beta-reduction explicit, and exports two enumeration helpers without changing their bodies or the main theorem. Historical
 hashes and migration hashes appear in migration-manifest.json. Historical
 build records are not evidence for the new toolchain. Older unused experiments
 are excluded.

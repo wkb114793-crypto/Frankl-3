@@ -12,8 +12,7 @@ public import Mathlib.Tactic.IntervalCases
 
 @[expose] public section
 
--- Mathlib v4.19 calls this partition lemma filter_card_add_filter_neg_card_eq_card.
-alias Finset.card_filter_add_card_filter_not := Finset.filter_card_add_filter_neg_card_eq_card
+-- Mathlib v4.37.1 provides Finset.card_filter_add_card_filter_not directly.
 
 
 /-! First formalization draft of the foundations of Wang, Frankl78 v21.
@@ -104,6 +103,7 @@ theorem singleton_half {F : Family α} {x : α} (hU : UC F)
       · have he : A ∪ ({x} : Finset α) = insert x A := by
           ext z
           simp [Finset.mem_union, or_comm]
+        change insert x A ∈ F
         rw [← he]
         exact hu
       · simp

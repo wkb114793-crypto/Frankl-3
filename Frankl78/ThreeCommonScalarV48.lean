@@ -60,7 +60,7 @@ theorem domain_iff {L k d h g t : Nat} (hL : 21 ≤ L) :
       omega
     omega
 
-private def extend {α : Type} (base n : Nat) (f : Nat → List α) : List (Nat × α) :=
+def extend {α : Type} (base n : Nat) (f : Nat → List α) : List (Nat × α) :=
   (List.range n).flatMap fun i => (f (base+i)).map (fun x => (base+i,x))
 
 private theorem mem_extend {α : Type} {base n a : Nat} {x : α} {f : Nat → List α} :

@@ -8,7 +8,7 @@ public import Frankl78.MasterScalar
 domain. Use n,j,h,k,g,w,r as the iteration order. The three population
 coordinates are uniquely determined, including on the boundary. -/
 namespace Frankl78.CrownDomain48
-private def extend {α : Type} (base n : Nat) (f : Nat → List α) : List (Nat × α) :=
+def extend {α : Type} (base n : Nat) (f : Nat → List α) : List (Nat × α) :=
   (List.range n).flatMap fun i => (f (base+i)).map (fun x => (base+i,x))
 
 private theorem mem_extend {α : Type} {base n a : Nat} {x : α} {f : Nat → List α} :

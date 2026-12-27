@@ -122,7 +122,7 @@ theorem root_no_seven_three_v50 (R : Root F) (hk : R.k=30) (hj : R.j=3)
       exact Finset.mem_insert.mpr (Or.inr (Finset.mem_filter.mpr
         ⟨Finset.mem_sdiff.mpr ⟨hb'.1,hz⟩,hb'.2⟩))
     have hh := (Finset.card_le_card hs).trans (Finset.card_insert_le _ _)
-    rw [Finset.card_insert_of_not_mem hn] at hh
+    rw [Finset.card_insert_of_notMem hn] at hh
     omega
   have hsumY : 3*Y.card + 9 ≤ ∑ T∈Y,(T∩V).card ∧
       (7 ≤ M.card → 3*Y.card + 12 ≤ ∑ T∈Y,(T∩V).card) := by

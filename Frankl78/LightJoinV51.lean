@@ -50,7 +50,7 @@ theorem light_join (hQ : ∀ i∈J, Threshold A i (Q i)) {t : ℕ}
       obtain ⟨ho,he⟩ := Finset.mem_filter.mp ht'
       have hn : x∉T := fun h=>Finset.disjoint_left.mp
         (Finset.disjoint_iff_inter_eq_empty.mpr he) h hx
-      have h3 : (insert x T).card=3 := by rw [Finset.card_insert_of_not_mem hn,hc]
+      have h3 : (insert x T).card=3 := by rw [Finset.card_insert_of_notMem hn,hc]
       have hocc : T ∈ occupied A J := by
         obtain ⟨T',ht',he'⟩ := Finset.mem_image.mp ho
         exact Finset.mem_image.mpr ⟨T',(proper_mem_v17 ht').1,he'⟩

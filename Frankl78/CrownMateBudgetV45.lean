@@ -294,7 +294,7 @@ theorem root_max_star_erase_defect_v45 {F : Family α} (R : Root F)
   have hvN : v∉X\A := fun hh=>(Finset.mem_sdiff.mp hh).2 hvA
   have he : X\A.erase v=insert v (X\A) := strip_erase_v45 hvX
   change (X\A.erase v).card ≤ (X\A).card at hM
-  rw [he,Finset.card_insert_of_not_mem hvN] at hM
+  rw [he,Finset.card_insert_of_notMem hvN] at hM
   omega
 
 /-- Disjoint physical cohorts, not distinct stripped masks, share a single

@@ -32,7 +32,7 @@ theorem triple_four_incidence_v49
       obtain ⟨hxa,hxt⟩ := Finset.mem_sdiff.mp hx
       apply Finset.mem_filter.mpr
       exact ⟨Finset.mem_powersetCard.mpr ⟨Finset.insert_subset hxa hsub,
-        by rw [Finset.card_insert_of_not_mem hxt, h3]⟩, Finset.subset_insert _ _⟩
+        by rw [Finset.card_insert_of_notMem hxt, h3]⟩, Finset.subset_insert _ _⟩
     · intro x hx y _ he
       change insert x T = insert y T at he
       have h : x ∈ insert y T := he ▸ Finset.mem_insert_self x T

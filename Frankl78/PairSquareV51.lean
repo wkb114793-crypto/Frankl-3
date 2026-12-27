@@ -87,8 +87,8 @@ theorem light_square (hQ : ∀ i∈J, Threshold A i (Q i)) {t : ℕ}
     obtain ⟨hc,hd,ho⟩ := hL B hB
     have hxb : x∉B := fun h=>Finset.disjoint_left.mp hd h hx
     have hyb : y∉B := fun h=>Finset.disjoint_left.mp hd h hy
-    have h3x : (insert x B).card=3 := by rw [Finset.card_insert_of_not_mem hxb,hc]
-    have h3y : (insert y B).card=3 := by rw [Finset.card_insert_of_not_mem hyb,hc]
+    have h3x : (insert x B).card=3 := by rw [Finset.card_insert_of_notMem hxb,hc]
+    have h3y : (insert y B).card=3 := by rw [Finset.card_insert_of_notMem hyb,hc]
     have h4 : (S∪B).card=4 := by rw [Finset.card_union_of_disjoint hd.symm,hs,hc]
     have hi : (insert x B)∩S={x} := by
       rw [Finset.insert_inter_of_mem hx,Finset.disjoint_iff_inter_eq_empty.mp hd]; simp

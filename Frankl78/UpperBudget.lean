@@ -63,7 +63,7 @@ theorem minimal_threshold_frequency_lower {H K : Family α} {V : Finset α}
     exact hinj (Finset.mem_erase.mp hp).2 (Finset.mem_erase.mp hq).2 he
   have hCcard : C.card = V.card := by
     change (insert top P).card = V.card
-    rw [Finset.card_insert_of_not_mem htP,hPcard]
+    rw [Finset.card_insert_of_notMem htP,hPcard]
     exact Finset.card_erase_add_one hc
   have hdis : Disjoint C (column K c) := by
     apply Finset.disjoint_left.mpr

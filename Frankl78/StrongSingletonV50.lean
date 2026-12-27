@@ -119,7 +119,7 @@ theorem strong_singleton_count_v50 {A : Family α} {J : Finset α} {Q : α → F
           (Finset.mem_filter.mpr ⟨hbp,hxb⟩) (fun _ h => Finset.mem_filter.mpr
           ⟨(Finset.mem_filter.mp (Finset.mem_filter.mp h).1).1,(Finset.mem_filter.mp h).2⟩)
         have hc := (Finset.card_le_card hsub).trans (hb x (hS hx))
-        rw [Finset.card_insert_of_not_mem hn] at hc
+        rw [Finset.card_insert_of_notMem hn] at hc
         exact hc
       have hh := Finset.sum_le_sum hcol
       simp only [Finset.sum_add_distrib, Finset.sum_const,nsmul_eq_mul,Nat.cast_id, hs3] at hh

@@ -175,7 +175,7 @@ theorem root_actual_crown_card_v23 {F : Family α} (R : Root F) :
     obtain ⟨v,hv,he⟩ := Finset.mem_image.mp h
     exact (root_absence_threshold_v23 R hv).2.1 (he.symm ▸ hv)
   unfold actualCrownV23
-  rw [Finset.card_insert_of_not_mem hn,Finset.card_image_of_injOn (root_absence_inj_v23 R)]
+  rw [Finset.card_insert_of_notMem hn,Finset.card_image_of_injOn (root_absence_inj_v23 R)]
 
 /-- A physical crown member omits x exactly when its label is x or a proper
 successor of x. Thus the frequency formula holds even for nonmatching graphs. -/
@@ -198,7 +198,7 @@ theorem root_crown_freq_v23 {F : Family α} (R : Root F) {x : α} (hx : x∈acti
       exact root_absence_inj_v23 R (hWU hv) (hWU hw) he
     change (W.image (absenceV23 F)).card=_
     rw [Finset.card_image_of_injOn hinj]
-    exact Finset.card_insert_of_not_mem hnx
+    exact Finset.card_insert_of_notMem hnx
   have habsence : C.filter (fun T=>x∉T)=A := by
     ext T
     simp only [A,Finset.mem_filter,Finset.mem_image]
@@ -237,7 +237,7 @@ theorem root_missing_rank_v23 {F : Family α} (R : Root F) (hspan : R.k≤R.h+8)
   have hnot : v∉impPredV23 F v := fun h=>(mem_impPred_v23.mp h).2.1 rfl
   have hc := root_pred_card_v23 R hspan v
   unfold missingV23
-  rw [Finset.card_insert_of_not_mem hnot]
+  rw [Finset.card_insert_of_notMem hnot]
   omega
 
 /-- Conditional disjointness of two different missing pairs, with the one
@@ -251,8 +251,8 @@ theorem root_missing_pairs_disjoint_v23 {F : Family α} (R : Root F)
   have hnotv : v∉impPredV23 F v := fun h=>(mem_impPred_v23.mp h).2.1 rfl
   have hnotw : w∉impPredV23 F w := fun h=>(mem_impPred_v23.mp h).2.1 rfl
   unfold missingV23 at h2v h2w
-  rw [Finset.card_insert_of_not_mem hnotv] at h2v
-  rw [Finset.card_insert_of_not_mem hnotw] at h2w
+  rw [Finset.card_insert_of_notMem hnotv] at h2v
+  rw [Finset.card_insert_of_notMem hnotw] at h2w
   have hv1 : (impPredV23 F v).card=1 := by omega
   have hw1 : (impPredV23 F w).card=1 := by omega
   obtain ⟨p,hp⟩ := Finset.card_eq_one.mp hv1

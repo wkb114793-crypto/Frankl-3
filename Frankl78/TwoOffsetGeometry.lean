@@ -49,7 +49,7 @@ theorem minimal_anchor_upper_exact_v8 {H K : Family α} {V : Finset α}
   have ha := Finset.card_filter_add_card_filter_not (s:=H) (fun T=>x∈T)
   have hk := Finset.card_sdiff_add_card_eq_card (show column K x⊆K from fun T hT=>(Finset.mem_filter.mp hT).1)
   have hn : R x∉K \ column K x := fun h=>hRK (Finset.mem_sdiff.mp h).1
-  rw [he,Finset.card_insert_of_not_mem hn] at ha
+  rw [he,Finset.card_insert_of_notMem hn] at ha
   change freq H x+((K \ column K x).card+1)=H.card at ha
   change (K \ column K x).card+freq K x=K.card at hk
   omega
@@ -72,7 +72,7 @@ theorem offset_two_no_exception_v8 {F A H K : Family α} {V : Finset α}
   classical
   have hcol : column K x=∅ := by
     ext T
-    simp only [column,Finset.mem_filter,Finset.not_mem_empty,iff_false]
+    simp only [column,Finset.mem_filter,Finset.notMem_empty,iff_false]
     exact fun h=>hxK T h.1 h.2
   have he := xfree_ideal_eq_v8 hxV hK hR (htop x hxV) hpart hmin
   rw [hcol,Finset.sdiff_empty] at he

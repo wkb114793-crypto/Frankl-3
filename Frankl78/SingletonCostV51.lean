@@ -106,7 +106,7 @@ theorem singleton_three (hu : UC A) (hQ : ∀ i∈J, Threshold A i (Q i)) {t : �
     have hm : a∈insert x E := e ▸ Finset.mem_insert_of_mem ha
     exact hae ((Finset.mem_insert.mp hm).resolve_left (fun h => hd' x hx (h ▸ ha)))
   have hl := Finset.card_le_card (Finset.insert_subset hdK (Finset.insert_subset heK hB))
-  rw [Finset.card_insert_of_not_mem (by simp [hne,hdB]),Finset.card_insert_of_not_mem heB,hbc,hc] at hl
+  rw [Finset.card_insert_of_notMem (by simp [hne,hdB]),Finset.card_insert_of_notMem heB,hbc,hc] at hl
   exact pay (hb x (Finset.mem_filter.mp hx).1) hl
 
 theorem singleton_four (hu : UC A) (hQ : ∀ i∈J, Threshold A i (Q i)) {t : ℕ}

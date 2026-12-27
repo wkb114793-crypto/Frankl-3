@@ -74,7 +74,7 @@ theorem lone (hu : UC A) (hQ : ∀ i∈J, Threshold A i (Q i)) {t : ℕ}
       rw [he',Finset.card_empty] at hc
       omega
     have hout : outside L J S = ∅ := by
-      apply Finset.eq_empty_of_forall_not_mem
+      apply Finset.eq_empty_of_forall_notMem
       intro T ht
       obtain ⟨hT,hz⟩ := Finset.mem_filter.mp ht
       obtain ⟨U,hu,rfl⟩ := Finset.mem_image.mp hT

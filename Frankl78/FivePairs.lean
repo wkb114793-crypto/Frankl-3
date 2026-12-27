@@ -17,13 +17,13 @@ theorem cut_projected_eq (F : Family α) (z : α) :
     by_cases hz : z ∈ B
     · exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr
         ⟨B,Finset.mem_filter.mpr ⟨hBF,hz⟩,hBT⟩))
-    · have he : B.erase z = B := Finset.erase_eq_of_not_mem hz
+    · have he : B.erase z = B := Finset.erase_eq_of_notMem hz
       rw [he] at hBT
       exact Finset.mem_union.mpr (Or.inl (Finset.mem_filter.mpr ⟨hBT ▸ hBF,hBT ▸ hz⟩))
   · intro hT
     rcases Finset.mem_union.mp hT with hA | hH
     · have h := Finset.mem_filter.mp hA
-      exact Finset.mem_image.mpr ⟨T,h.1,Finset.erase_eq_of_not_mem h.2⟩
+      exact Finset.mem_image.mpr ⟨T,h.1,Finset.erase_eq_of_notMem h.2⟩
     · obtain ⟨B,hB,hBT⟩ := Finset.mem_image.mp hH
       exact Finset.mem_image.mpr ⟨B,(Finset.mem_filter.mp hB).1,hBT⟩
 

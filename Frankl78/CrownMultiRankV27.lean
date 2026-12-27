@@ -80,7 +80,7 @@ theorem rank_count_many_v27 {X D : Finset α} {P J Targets : Family α} {M i : �
           exact ⟨(hrow A ha.1).1,(hrow A ha.1).2,Finset.mem_singleton.mpr ha.2⟩) (by simp)
       simpa [hTD] using hb
     · have he : block T=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro A hA
         have h:=Finset.card_le_card (Finset.inter_subset_right : A∩D⊆D)
         rw [(Finset.mem_filter.mp hA).2] at h
@@ -134,7 +134,7 @@ theorem rank_capacity_many_v27 {X D : Finset α} {P J Targets : Family α} {M p 
     by_cases hi : i=0
     · subst i
       have he : rankRowsV26 P 0=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro A hA
         have ha := Finset.mem_filter.mp hA
         have h := hpositive A ha.1

@@ -57,7 +57,7 @@ theorem ten_two_fibres_v53 (R : Root F) (hk : R.k=37) (hj : R.j=2) (hd : R.d=10)
       have hz' := (Finset.mem_filter.mp (hZA hm)).2
       exact Finset.mem_sdiff.mpr ⟨Finset.mem_erase.mpr
         ⟨fun e=>hz' (e ▸ hx),crown_member_ground (hsub hm) hx⟩,
-        fun h=>Finset.not_mem_empty x (hz0 M hm ▸ Finset.mem_inter.mpr ⟨hx,h⟩)⟩
+        fun h=>Finset.notMem_empty x (hz0 M hm ▸ Finset.mem_inter.mpr ⟨hx,h⟩)⟩
     have hle : freq Z x≤freq A x := Finset.card_le_card (Finset.filter_subset_filter _ hZA)
     have h := root_basic_lower_cap R hxV
     change freq A x+R.d≤R.k at h

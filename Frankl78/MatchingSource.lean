@@ -122,7 +122,7 @@ theorem source_edge_charge_v23 {A : Family α} {J : Finset α} {Q : α→Finset 
   have hnot : Q i∉U := by
     intro h
     exact (Finset.mem_filter.mp h).2.2.2 (Finset.mem_image.mpr ⟨i,hi,rfl⟩)
-  rw [Finset.card_insert_of_not_mem hnot] at hc
+  rw [Finset.card_insert_of_notMem hnot] at hc
   exact hc
 
 theorem source_budget_v23 {F : Family α} (R : Root F)

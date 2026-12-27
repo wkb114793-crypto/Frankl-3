@@ -33,7 +33,7 @@ theorem source_extra_absence_v24 {A H : Family α} {x : α} {T : Finset α}
     · obtain ⟨hBD,hBx⟩ := Finset.mem_filter.mp hB
       exact Finset.mem_filter.mpr ⟨(Finset.mem_inter.mp hBD).2,hBx⟩
   have hle := Finset.card_le_card hsub
-  rw [Finset.card_insert_of_not_mem hnot] at hle
+  rw [Finset.card_insert_of_notMem hnot] at hle
   have hc := Finset.card_filter_add_card_filter_not (s:=H) (fun B=>x∈B)
   change freq H x+(H.filter (fun B=>x∉B)).card=H.card at hc
   change freq H x+D.card-freq D x+1≤H.card
@@ -145,7 +145,7 @@ theorem pairTag_union_v24 (q r : α) (B T : Finset α) :
 
 theorem pairTag_fixed_v24 {q r : α} {B : Finset α} (hq : q∉B) (hr : r∉B) :
     pairTagV24 q r B=B := by
-  simp [pairTagV24,Finset.erase_eq_of_not_mem hq,Finset.erase_eq_of_not_mem hr]
+  simp [pairTagV24,Finset.erase_eq_of_notMem hq,Finset.erase_eq_of_notMem hr]
 
 theorem pairTag_full_inj_v24 {q r : α} {A B : Finset α}
     (hAq : q∈A) (hAr : r∈A) (hBq : q∈B) (hBr : r∈B)
@@ -331,7 +331,7 @@ theorem double_edge_tag_v24 {F : Family α} {q r : α} {B : Finset α}
         simp [pairTag_mem_v24]
     · obtain ⟨_,hBr,hBq⟩ := Finset.mem_filter.mp hB
       have he : B.erase r=pairTagV24 q r B := by
-        simp [pairTagV24,Finset.erase_eq_of_not_mem hBq]
+        simp [pairTagV24,Finset.erase_eq_of_notMem hBq]
       have hm : B.erase r∈F := by simpa [toggleV24,hBr] using hrmate
       refine Finset.mem_filter.mpr ⟨he ▸ hm,?_,?_⟩ <;>
         simp [pairTag_mem_v24]

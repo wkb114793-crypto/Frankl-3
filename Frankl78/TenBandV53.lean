@@ -81,7 +81,7 @@ theorem rank77 {H K Z : Family α} {V : Finset α}
       obtain ⟨h2,h3,h0⟩ := hp D (hk hD)
       have h1 := hpos D hD
       by_cases hu' : U=D ∧ 3≤U.card
-      · have h0' := hzero D (by rw [←hu'.1];exact Finset.not_mem_erase _ _)
+      · have h0' := hzero D (by rw [←hu'.1];exact Finset.notMem_erase _ _)
         rw [if_pos hu',h0']
         have : 3≤D.card := hu'.1 ▸ hu'.2
         omega

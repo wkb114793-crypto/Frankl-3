@@ -56,7 +56,7 @@ theorem more_rank {H K Z : Family α} {V : Finset α}
     have hzcard : Z.card≤(Z.erase ∅).card+1 := by
       by_cases h : (∅ : Finset α)∈Z
       · exact (Finset.card_erase_add_one h).symm.le
-      rw [Finset.erase_eq_of_not_mem h];omega
+      rw [Finset.erase_eq_of_notMem h];omega
     have := Finset.card_sdiff_add_card_eq_card hk
     have hem := (Finset.card_le_card hcard).trans (Finset.card_union_le _ _)
     have hl' : (∑ T∈K,(2+(if 3≤T.card then 1 else 0) : ℕ)) ≤

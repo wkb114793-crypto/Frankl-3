@@ -49,7 +49,7 @@ theorem cost5 {A Y : Family α} {J : Finset α} {Q : α → Finset α}
       (Finset.insert_subset (Finset.mem_insert_of_mem hJ) hpart)
   have h := (Finset.card_le_card hsub).trans (Finset.card_insert_le _ _)
   have hjD : J∉D.powerset := fun h=>hxD (Finset.mem_powerset.mp h hxJ)
-  rw [Finset.card_insert_of_not_mem (by simp [hne,hn]),Finset.card_insert_of_not_mem hjD,
+  rw [Finset.card_insert_of_notMem (by simp [hne,hn]),Finset.card_insert_of_notMem hjD,
     Finset.card_powerset,h2] at h
   change 5≤I.card
   omega

@@ -88,7 +88,7 @@ theorem trim12_both_quad_v53 (R : Root F) (hn : (activeGround F).card=12)
     rw [he]
     by_cases h0 : (∅ : Finset α)∈H
     · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-    · rw [Finset.erase_eq_of_not_mem h0]
+    · rw [Finset.erase_eq_of_notMem h0]
   have hq : 2*(∑ A∈H,∑ T∈C,quadCutV51 (twelveTrimCrownV53 F) T A) ≤
       (max 70 (40+21*S))*(∑ A∈G,(A.card-5)) := by
     have h := Finset.sum_le_sum (s:=H) (fun A ha=>trim12_column_v53 R hn hs A
@@ -146,7 +146,7 @@ theorem trim12_both_three_v53 (R : Root F) (hn : (activeGround F).card=12)
     rw [he]
     by_cases h0 : (∅ : Finset α)∈H
     · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-    · rw [Finset.erase_eq_of_not_mem h0]
+    · rw [Finset.erase_eq_of_notMem h0]
   have hq : 3*(∑ A∈H,∑ T∈C,cutChargeV51 (twelveTrimCrownV53 F) T A) ≤
       (max (6*S) (C.card+6))*(∑ A∈G,(A.card-5)) := by
     have h := Finset.sum_le_sum (s:=H) (fun A ha=>trim12_three_v53 R hn hs A

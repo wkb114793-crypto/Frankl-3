@@ -284,7 +284,7 @@ theorem root_large_three_hit_v48 {F : Family α} (R : Root F)
   have htopmiss : (W\C.top).card≤1 := by
     have h : W\C.top=∅ := by
       ext b
-      simp only [Finset.mem_sdiff,Finset.not_mem_empty,iff_false]
+      simp only [Finset.mem_sdiff,Finset.notMem_empty,iff_false]
       exact fun hb=>hb.2 (C.topFull b (hW hb.1))
     simp [h]
   have hcrown : CrownJoinV13 K W := by
@@ -338,7 +338,7 @@ theorem root_large_three_hit_v48 {F : Family α} (R : Root F)
   have hZzero : ∀ T∈Z, T∩W=∅ := by
     intro T hT
     ext b
-    simp only [Finset.mem_inter,Finset.not_mem_empty,iff_false]
+    simp only [Finset.mem_inter,Finset.notMem_empty,iff_false]
     rintro ⟨hbT,hbW⟩
     have ht := Finset.mem_sdiff.mp hT
     exact ht.2 (Finset.mem_filter.mpr ⟨ht.1,b,hbW,hbT⟩)

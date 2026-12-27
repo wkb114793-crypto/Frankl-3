@@ -163,7 +163,7 @@ theorem root_no_nine_77_v54 (R : Root F) (hk : R.k=38) (hd : R.d=9)
       by_cases hn : (T∩J).Nonempty
       · have hY : T∈Y := by rw [hYe];exact Finset.mem_filter.mpr ⟨ha,hn⟩
         exact Finset.mem_image.mpr ⟨T,Finset.mem_sdiff.mpr ⟨hY,fun h=>hiT
-          ((Finset.mem_filter.mp h).2 hi)⟩,Finset.erase_eq_of_not_mem hiT⟩
+          ((Finset.mem_filter.mp h).2 hi)⟩,Finset.erase_eq_of_notMem hiT⟩
       have hY : insert i T∈Y := by
         rw [hYe]
         exact Finset.mem_filter.mpr ⟨hins,⟨i,Finset.mem_inter.mpr ⟨Finset.mem_insert_self _ _,hi⟩⟩⟩

@@ -113,7 +113,7 @@ theorem actual_crown_miss_v25 {F : Family α} {x v : α} (hx : x∈activeGround 
 /-- The least-frequency coordinate has no proper predecessor. -/
 theorem root_crown_z_no_pred_v25 {F : Family α} (R : Root F) : impPredV23 F R.z=∅ := by
   classical
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro p hp
   obtain ⟨hp,hi⟩ := mem_impPred_v23.mp hp
   have h := root_imp_gap_v23 R (mem_activeGround.mp hp) hi

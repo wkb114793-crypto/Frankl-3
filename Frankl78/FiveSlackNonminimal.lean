@@ -77,7 +77,7 @@ theorem selected_minimal_rank_v17 {A : Family α} {J : Finset α} {Q : α→Fins
     change (M.erase q).card+1=M.card at hh
     change (M.erase q).card≤traceRankV17 J (Q q) at hc
     omega
-  · rw [Finset.erase_eq_of_not_mem hqM] at hc
+  · rw [Finset.erase_eq_of_notMem hqM] at hc
     exact le_trans (Nat.sub_le _ _) hc
 
 /-- A sum of ranks of actual U rows is at most four times the number of
@@ -153,7 +153,7 @@ theorem one_nonminimal_source_rank_v17 {A : Family α} {J : Finset α} {Q : α�
     by_cases hqM : q∈M
     · have hMc := Finset.card_erase_add_one hqM
       omega
-    · rw [Finset.erase_eq_of_not_mem hqM] at hh
+    · rw [Finset.erase_eq_of_notMem hqM] at hh
       omega
 
 /-- One nonminimal threshold: four partners contribute at most 20 charges;

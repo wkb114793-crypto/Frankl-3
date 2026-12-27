@@ -65,7 +65,7 @@ theorem rank_intersection_fibre_v26 {X D : Finset α} {R K : Family α} {i v : �
     have h := Finset.card_le_card_of_injOn f hmap hinj
     simpa [Finset.card_product,Finset.card_powersetCard,hV,rankChooseV26,hvi] using h
   · have he : R=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro A hA
       obtain ⟨_,hAi,hAK⟩ := hR A hA
       have hIv := hK (A∩D) hAK
@@ -119,7 +119,7 @@ theorem rank_count_bound_v26 {X D T : Finset α} {P J : Family α} {M i : ℕ}
     by_cases hTD : T.card≤D.card
     · simpa [hTD] using ht
     · have he : RT=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro A hA
         have h := Finset.card_le_card (Finset.inter_subset_right : A∩D⊆D)
         rw [(Finset.mem_filter.mp hA).2] at h
@@ -208,7 +208,7 @@ theorem rank_capacity_v26 {X D T : Finset α} {P J : Family α} {M p : ℕ}
     by_cases hi : i=0
     · subst i
       have he : rankRowsV26 P 0=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro A hA
         have ha := Finset.mem_filter.mp hA
         have h := hpositive A ha.1

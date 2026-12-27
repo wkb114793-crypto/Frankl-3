@@ -29,7 +29,7 @@ theorem projected_cap_v51 (R : Root F) {M : Finset α} (hM : M ⊆ rootVarying F
       apply Finset.mem_powerset.mpr
       intro x hx
       obtain ⟨hb,hv⟩ := Finset.mem_inter.mp hx
-      exact Finset.mem_sdiff.mpr ⟨hv,fun hm=>Finset.not_mem_empty x
+      exact Finset.mem_sdiff.mpr ⟨hv,fun hm=>Finset.notMem_empty x
         ((Finset.mem_filter.mp hB).2 ▸ (show x∈B∩M from Finset.mem_inter.mpr ⟨hb,hm⟩))⟩
     have hcard : (V\M).card = R.d-M.card := by
       have h : (V\M).card + M.card = V.card := Finset.card_sdiff_add_card_eq_card hM

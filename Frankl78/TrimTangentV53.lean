@@ -43,7 +43,7 @@ theorem trim_quad_tangent_v53 (R : Root F) (hn : (activeGround F).card=11)
     rw [he]
     by_cases h0 : (∅ : Finset α)∈H
     · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-    · rw [Finset.erase_eq_of_not_mem h0]
+    · rw [Finset.erase_eq_of_notMem h0]
   have hq : (∑ A∈H,∑ T∈C,quadCutV51 (elevenTrimCrownV51 F) T A) ≤
       (8*S)*(G.filter (fun A=>5≤A.card)).card+
       (46+18*S)*(∑ A∈G,(A.card-5)) := by

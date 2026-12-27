@@ -188,7 +188,7 @@ theorem crown_tail_linear_v22 {T : Family α} (hU : UC T) (h0 : (∅ : Finset α
     omega
   have hn0 : (∅ : Finset α)∉C∪H := by simp [C,H,crownTriplesV22]
   have hcount : T.card=C.card+H.card+1 := by
-    rw [hpart,Finset.card_insert_of_not_mem hn0,Finset.card_union_of_disjoint hdis]
+    rw [hpart,Finset.card_insert_of_notMem hn0,Finset.card_union_of_disjoint hdis]
   have hHle : H.card≤E := by
     calc
       H.card = ∑ _A∈H,(1:ℕ) := by simp

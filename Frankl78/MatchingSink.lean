@@ -17,7 +17,7 @@ theorem sink_freq_disjoint_v23 {X Y : Family α} (h : Disjoint X Y) (x : α) :
     freq (X∪Y) x = freq X x + freq Y x := by
   have hi : X∩Y=∅ := by
     ext T
-    simp only [Finset.mem_inter,Finset.not_mem_empty,iff_false]
+    simp only [Finset.mem_inter,Finset.notMem_empty,iff_false]
     rintro ⟨hX,hY⟩
     exact (Finset.disjoint_left.mp h) hX hY
   have hh := freq_union_inter X Y x

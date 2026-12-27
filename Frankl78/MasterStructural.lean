@@ -70,7 +70,7 @@ theorem root_upper_data {F : Family α} (R : Root F) : Nonempty (RootUpperData R
       exact (hQ q hq).1
   have hCcard : C.card = V.card+1 := by
     change (insert M (V.image Q)).card = V.card+1
-    rw [Finset.card_insert_of_not_mem hMC,Finset.card_image_of_injOn hi]
+    rw [Finset.card_insert_of_notMem hMC,Finset.card_image_of_injOn hi]
   have hsum := Finset.card_sdiff_add_card_eq_card hCH
   have hsize : K.card + R.d + 1 = R.h := by
     change K.card + C.card = H.card at hsum
@@ -245,7 +245,7 @@ theorem singleton_columns_cover_bound (K : Family α) (W : Finset α)
       · rintro (⟨hT,hbT⟩ | ⟨hT,q,hq,hqT⟩)
         · exact ⟨hT,b,Or.inl rfl,hbT⟩
         · exact ⟨hT,q,Or.inr hq,hqT⟩
-    rw [he,Finset.card_insert_of_not_mem hb]
+    rw [he,Finset.card_insert_of_notMem hb]
     have hu := Finset.card_union_add_card_inter (column K b) (coveredRows K W)
     have hi := ih h'
     change (column K b).card ≤ 1 at hbc
@@ -420,7 +420,7 @@ theorem oneSide_width {A : Family α} {J : Finset α} {Q : α → Finset α}
     have h' := (Finset.mem_filter.mp (Finset.mem_filter.mp h).1).2.2.2
     exact h' (Finset.mem_image.mpr ⟨q,hq,rfl⟩)
   have hc := Finset.card_le_card hsub
-  rw [Finset.card_insert_of_not_mem hn] at hc
+  rw [Finset.card_insert_of_notMem hn] at hc
   change U.card ≤ t at hbudget
   omega
 

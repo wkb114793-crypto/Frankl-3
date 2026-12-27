@@ -74,7 +74,7 @@ theorem eleven_triple_tangent_v51 (R : Root F) (hn : (activeGround F).card=11)
     rw [he]
     by_cases h0 : (∅ : Finset α)∈H
     · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-    · rw [Finset.erase_eq_of_not_mem h0]
+    · rw [Finset.erase_eq_of_notMem h0]
   have hq : 2*(∑ A∈H,∑ T∈C,cutChargeV51 (actualCrownV23 F) T A) ≤
       elevenTripleV51 (crownPairsActualV24 F).card C.card*(∑ A∈G,(A.card-5)) := by
     rw [←heq,Finset.mul_sum,Finset.mul_sum]

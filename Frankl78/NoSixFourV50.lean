@@ -117,7 +117,7 @@ theorem root_six_budget_v50 (R : Root F) (hd : R.d=6)
       exact Finset.mem_insert.mpr (Or.inr (Finset.mem_filter.mpr
         ⟨Finset.mem_sdiff.mpr ⟨hb'.1,hz⟩,hb'.2⟩))
     have hh := (Finset.card_le_card hs).trans (Finset.card_insert_le _ _)
-    rw [Finset.card_insert_of_not_mem hn] at hh
+    rw [Finset.card_insert_of_notMem hn] at hh
     omega
   have hsumY : 3*Y.card + 3*R.j ≤ ∑ T∈Y,(T∩V).card := by
     have hp : ∀ T∈Y, 3 + (if V ⊆ T then 3 else 0) ≤ (T∩V).card := by

@@ -69,7 +69,7 @@ theorem ordinary_lower_half_column {F : Family α} (R : Root F) (hs : R.k≤R.h+
     intro h
     exact (Finset.mem_sdiff.mp (Finset.mem_filter.mp h).1).2 hcz
   unfold freq
-  rw [he,Finset.card_insert_of_not_mem hn]
+  rw [he,Finset.card_insert_of_notMem hn]
 
 /-- The ordinary zero-joint branch of §10.1, on the actual family.
 This avoids the two-triple tail floor and its auxiliary finite enumeration. -/

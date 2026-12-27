@@ -96,7 +96,7 @@ theorem small_upper (R : Root F) (_hd : R.d≤7) (hh : R.h≤30) {Z : Family α}
       have hzcard : Z.card≤(Z.erase ∅).card+1 := by
         by_cases h : (∅ : Finset α)∈Z
         · exact (Finset.card_erase_add_one h).symm.le
-        rw [Finset.erase_eq_of_not_mem h];omega
+        rw [Finset.erase_eq_of_notMem h];omega
       have := Finset.card_sdiff_add_card_eq_card hKH
       have hem := (Finset.card_le_card him).trans (Finset.card_union_le _ _)
       omega

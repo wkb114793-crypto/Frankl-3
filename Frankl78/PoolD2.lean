@@ -109,7 +109,7 @@ theorem confined_key_bound_v19 (S : Family α) (X Y : Finset α) :
     have ht := Finset.mem_sdiff.mp hT
     by_cases hx : T⊆X <;> by_cases hy : T⊆Y
     · have hf : f T=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro b hb
         have h := Finset.mem_sdiff.mp hb
         exact h.2 (Finset.mem_inter.mpr ⟨hx h.1,hy h.1⟩)

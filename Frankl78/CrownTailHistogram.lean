@@ -191,7 +191,7 @@ theorem tail_histogram_v27 {T : Family α} {W : ℕ}
   have hc1 : c 1=0 := by
     have he : tailBucketV27 T 1=∅ := by
       rw [tail_bucket_small_v27 T (by omega : 1<7)]
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro A hA
       have ha:=Finset.mem_filter.mp hA
       have hn : A≠∅ := by intro h; simp [h] at ha
@@ -200,7 +200,7 @@ theorem tail_histogram_v27 {T : Family α} {W : ℕ}
   have hc2 : c 2=0 := by
     have he : tailBucketV27 T 2=∅ := by
       rw [tail_bucket_small_v27 T (by omega : 2<7)]
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro A hA
       have ha:=Finset.mem_filter.mp hA
       have hn : A≠∅ := by intro h; simp [h] at ha
@@ -213,7 +213,7 @@ theorem tail_histogram_v27 {T : Family α} {W : ℕ}
   have hc7hi : R≤6→c 7=0 := by
     intro he
     have hnone : tailBucketV27 T 7=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro A ha
       have hh:=Finset.mem_filter.mp ha
       have hc:=Finset.card_le_card (hMax A hh.1)

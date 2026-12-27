@@ -143,7 +143,7 @@ theorem select_card_subset_v6 {β : Type*} [DecidableEq β] (S : Finset β) (n :
     cases n with
     | zero => exact ⟨∅,by simp,by simp⟩
     | succ n =>
-      have hc : (insert a S).card = S.card + 1 := Finset.card_insert_of_not_mem ha
+      have hc : (insert a S).card = S.card + 1 := Finset.card_insert_of_notMem ha
       obtain ⟨Q,hQS,hQ⟩ := ih n (by omega)
       have hna : a ∉ Q := fun h => ha (hQS h)
       refine ⟨insert a Q,?_,?_⟩
@@ -151,7 +151,7 @@ theorem select_card_subset_v6 {β : Type*} [DecidableEq β] (S : Finset β) (n :
         rcases Finset.mem_insert.mp hz with he | he
         · exact Finset.mem_insert.mpr (Or.inl he)
         · exact Finset.mem_insert.mpr (Or.inr (hQS he))
-      · rw [Finset.card_insert_of_not_mem hna,hQ]
+      · rw [Finset.card_insert_of_notMem hna,hQ]
 
 /-- Zero-offset schedule under the common-omission size inequality.
     This is a reusable implication, not an assertion that all offsets

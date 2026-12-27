@@ -146,7 +146,7 @@ theorem reserve_add_exceptions_v15 {K S P : Family α} {x : α}
   rw [←hS] at he
   have hdis : P∩column K x=∅ := by
     ext T
-    simp only [Finset.mem_inter,Finset.not_mem_empty,iff_false]
+    simp only [Finset.mem_inter,Finset.notMem_empty,iff_false]
     rintro ⟨hT,hE'⟩
     have ht := hP hT
     rw [hS] at ht

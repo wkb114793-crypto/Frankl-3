@@ -27,7 +27,7 @@ theorem sink_cap_v51 (R : Root F) (hk : R.k=35)
     exact (hQ _ hx).1
   have h9 : B.card=9 := by
     unfold B
-    rw [Finset.card_insert_of_not_mem hnt,Finset.card_image_of_injOn hij,h8]
+    rw [Finset.card_insert_of_notMem hnt,Finset.card_image_of_injOn hij,h8]
   have hK : K⊆H := Finset.sdiff_subset
   have hkc : K.card+B.card=H.card := Finset.card_sdiff_add_card_eq_card hb
   have hKt : activeGround F∉K := fun h=>(Finset.mem_sdiff.mp h).2 (Finset.mem_insert_self _ _)

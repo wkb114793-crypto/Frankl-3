@@ -66,7 +66,7 @@ theorem side_cap {A Y : Family α} {J : Finset α}
     simp [hr]
   apply Finset.mem_union_left
   refine Finset.mem_filter.mpr ⟨hy',?_⟩
-  rw [he,Finset.inter_insert_of_not_mem hp,Finset.inter_insert_of_mem hq]
+  rw [he,Finset.inter_insert_of_notMem hp,Finset.inter_insert_of_mem hq]
   simp [hr]
 
 theorem missing {A Y : Family α} {J : Finset α}
@@ -98,11 +98,11 @@ theorem missing {A Y : Family α} {J : Finset α}
     obtain ⟨ha,hn,hi⟩ := Finset.mem_filter.mp ht
     have heT : f T={q} ∨ f T={r} ∨ f T={q,r} := by
       unfold f
-      rw [he,Finset.inter_insert_of_not_mem hn]
+      rw [he,Finset.inter_insert_of_notMem hn]
       by_cases hq' : q∈T <;> by_cases hr' : r∈T
       · right;right;rw [Finset.inter_insert_of_mem hq',Finset.inter_singleton_of_mem hr']
       · left;rw [Finset.inter_insert_of_mem hq'];simp [hr']
-      · right;left;rw [Finset.inter_insert_of_not_mem hq',Finset.inter_singleton_of_mem hr']
+      · right;left;rw [Finset.inter_insert_of_notMem hq',Finset.inter_singleton_of_mem hr']
       exfalso
       have hx : insert p T∩J={p} := by
         ext i

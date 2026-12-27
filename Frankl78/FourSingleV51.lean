@@ -53,7 +53,7 @@ theorem four_single (hQ : ∀ i∈J, Threshold A i (Q i))
           (fun _ hi=>Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp hi).1,hsj (Finset.mem_inter.mp hi).2⟩)
         omega
       have hh := (Finset.card_le_card hsub).trans (show (occupied K J).card ≤ K.card from Finset.card_image_le)
-      rw [Finset.card_insert_of_not_mem hnot,Finset.card_powersetCard,hs] at hh
+      rw [Finset.card_insert_of_notMem hnot,Finset.card_powersetCard,hs] at hh
       exact hh
     have hh : (∑ T∈P, (1+(if 2≤(T∩S).card then 1 else 0)+(if 3≤(T∩S).card then 1 else 0) : ℕ)) ≤
         ∑ T∈P,(T∩S).card := by

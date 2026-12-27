@@ -48,7 +48,7 @@ theorem actual_double_count_65_v50 (R : Root F) (hn : (activeGround F).card=11)
     rw [heg]
     by_cases h0 : (∅ : Finset α)∈actualResidualV25 F
     · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-    · rw [Finset.erase_eq_of_not_mem h0]
+    · rw [Finset.erase_eq_of_notMem h0]
   rw [he] at hh
   change 46*C.card ≤ max 16 (C.card+6)*(∑ A∈G, (A.card-5))
   omega

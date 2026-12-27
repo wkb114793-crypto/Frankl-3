@@ -24,9 +24,9 @@ theorem TraceCover.edge_budget (c : TraceCover A J Q C) {t : ℕ}
     by_cases hs : T∈physicalSources A y
     · have htr : traceOf C (insert y T)=D := by
         unfold traceOf
-        rw [Finset.insert_inter_of_not_mem hy]
+        rw [Finset.insert_inter_of_notMem hy]
         exact he
-      have hc' : ((insert y T)∩C).card=2 := by rw [Finset.insert_inter_of_not_mem hy,hr]
+      have hc' : ((insert y T)∩C).card=2 := by rw [Finset.insert_inter_of_notMem hy,hr]
       have hp := c.proper (Finset.mem_filter.mp hs).2.2 (by omega) (by omega)
       refine Finset.mem_image.mpr ⟨insert y T,Finset.mem_sdiff.mpr
         ⟨Finset.mem_filter.mpr ⟨hp,hc'.ge⟩,?_⟩,htr⟩
@@ -63,7 +63,7 @@ theorem TraceCover.source_one (c : TraceCover A J Q C) {t : ℕ}
   have hpos : (B∩J).Nonempty := by
     by_contra hz
     have heq : insert y B ∩ C = ∅ := by
-      rw [Finset.insert_inter_of_not_mem hn]
+      rw [Finset.insert_inter_of_notMem hn]
       exact Finset.not_nonempty_iff_eq_empty.mp (fun ⟨i,hi⟩=>hz ⟨i,Finset.mem_inter.mpr
         ⟨(Finset.mem_inter.mp hi).1,c.sub (Finset.mem_inter.mp hi).2⟩⟩)
     have hnot' : insert y B ∉ selected J Q := by

@@ -102,7 +102,7 @@ theorem triple_cap_imp_v48 {G : Family α} (sub : G ⊆ F)
       · apply Finset.mem_powersetCard.mpr
         refine ⟨Finset.insert_subset hp ?_,?_⟩
         · exact fun _ h => (Finset.mem_erase.mp (Finset.mem_erase.mp (hw h)).2).2
-        · rw [Finset.card_insert_of_not_mem hpm,h2]
+        · rw [Finset.card_insert_of_notMem hpm,h2]
       · intro h
         have hh := hi _ (sub (Finset.mem_filter.mp h).1) (Finset.mem_insert_self p M)
         exact (Finset.mem_insert.mp hh).elim (Ne.symm hne) hvm

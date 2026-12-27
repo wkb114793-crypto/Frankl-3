@@ -37,7 +37,7 @@ theorem projected_size_v54 (R : Root F) (V : Finset α) :
     obtain ⟨x,hx,rfl⟩:=Finset.mem_image.mp h
     exact Finset.mem_image.mpr ⟨_,(th _ hx).1,rfl⟩
   have hc:=Finset.card_le_card hs
-  rw [Finset.card_insert_of_not_mem hn,Finset.card_image_of_injOn hin] at hc
+  rw [Finset.card_insert_of_notMem hn,Finset.card_image_of_injOn hin] at hc
   exact hc
 
 theorem top6_77_v54 (R : Root F) (hk : R.k=38) (hn : 12≤(activeGround F).card)

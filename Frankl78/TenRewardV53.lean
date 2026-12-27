@@ -74,7 +74,7 @@ theorem bonus_missing {A Y : Family α} {J : Finset α}
       simp only [Finset.mem_insert,Finset.mem_singleton] at hj
       rcases hj with rfl|rfl|rfl <;> first | assumption | contradiction
     exact hmiss (Finset.mem_image.mpr ⟨T,ht,by
-      rw [he,Finset.inter_insert_of_mem hp,Finset.inter_insert_of_not_mem hq]
+      rw [he,Finset.inter_insert_of_mem hp,Finset.inter_insert_of_notMem hq]
       simp [hr]⟩)
   have hsq : (column A q).card≤10 := hf q (by simp [he])
   have hsr : (column A r).card≤10 := hf r (by simp [he])

@@ -167,7 +167,7 @@ theorem root_six_balance_budget_v50 (R : Root F) (hd : R.d=6)
       exact Finset.mem_insert.mpr (Or.inr (Finset.mem_filter.mpr
         ⟨Finset.mem_sdiff.mpr ⟨hb'.1,hz⟩,hb'.2⟩))
     have hh := (Finset.card_le_card hs).trans (Finset.card_insert_le _ _)
-    rw [Finset.card_insert_of_not_mem hn] at hh
+    rw [Finset.card_insert_of_notMem hn] at hh
     omega
   have hsumY := six_balance_v50 hV (show 19≤Z.card by omega) h0 hVZ hZV hr hjoin hcap
   unfold W at hw

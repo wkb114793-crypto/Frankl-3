@@ -19,7 +19,7 @@ theorem coatom_escaped_projection_v8 {K0 : Family α} {M X C : Finset α}
   by_cases hTX : T⊆X
   · left
     ext b
-    simp only [Finset.mem_sdiff,Finset.not_mem_empty,iff_false]
+    simp only [Finset.mem_sdiff,Finset.notMem_empty,iff_false]
     exact fun h=>h.2 (hTX h.1)
   · right
     have hj : C∪T=M := join_maximal_top_v8 hU hC hT (fun h=>hTX (fun b hb=>hCX (h hb)))

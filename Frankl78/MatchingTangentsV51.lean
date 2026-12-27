@@ -25,7 +25,7 @@ theorem matching_excess_eq_v51 (F : Family α) :
     rw [he]
     by_cases h0 : (∅ : Finset α)∈actualResidualV25 F
     · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-    · rw [Finset.erase_eq_of_not_mem h0]
+    · rw [Finset.erase_eq_of_notMem h0]
   have hh : (∑ A∈G, ((A.card-5) + (if 5≤A.card then 1 else 0))) =
       ∑ A∈G,(A.card-4) := by
     apply Finset.sum_congr rfl

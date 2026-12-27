@@ -106,7 +106,7 @@ theorem trace_cover_card_le_v16 (l : Fin 4→α) (S : List Trace4)
   induction S generalizing W with
   | nil =>
     have he : W=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro B hB
       simpa using hc B hB
     simp [he]

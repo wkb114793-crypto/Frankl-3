@@ -136,7 +136,7 @@ theorem root_upper_data {F : Family α} (R : Pivot52 F) : Nonempty (RootUpperDat
       exact (hQ q hq).1
   have hCcard : C.card = V.card+1 := by
     change (insert M (V.image Q)).card = V.card+1
-    rw [Finset.card_insert_of_not_mem hMC,Finset.card_image_of_injOn hi]
+    rw [Finset.card_insert_of_notMem hMC,Finset.card_image_of_injOn hi]
   have hsum := Finset.card_sdiff_add_card_eq_card hCH
   have hsize : K.card + R.d + 1 = R.h := by
     change K.card + C.card = H.card at hsum
@@ -353,7 +353,7 @@ theorem projected_cap_v51 (R : Pivot52 F) {M : Finset α} (hM : M ⊆ rootVaryin
       apply Finset.mem_powerset.mpr
       intro x hx
       obtain ⟨hb,hv⟩ := Finset.mem_inter.mp hx
-      exact Finset.mem_sdiff.mpr ⟨hv,fun hm=>Finset.not_mem_empty x
+      exact Finset.mem_sdiff.mpr ⟨hv,fun hm=>Finset.notMem_empty x
         ((Finset.mem_filter.mp hB).2 ▸ (show x∈B∩M from Finset.mem_inter.mpr ⟨hb,hm⟩))⟩
     have hcard : (V\M).card = R.d-M.card := by
       have h : (V\M).card + M.card = V.card := Finset.card_sdiff_add_card_eq_card hM
@@ -544,7 +544,7 @@ theorem small_upper (R : Pivot52 F) (hd : R.d≤7) (hh : R.h≤30) {Z : Family �
       have hzcard : Z.card≤(Z.erase ∅).card+1 := by
         by_cases h : (∅ : Finset α)∈Z
         · exact (Finset.card_erase_add_one h).symm.le
-        rw [Finset.erase_eq_of_not_mem h];omega
+        rw [Finset.erase_eq_of_notMem h];omega
       have := Finset.card_sdiff_add_card_eq_card hKH
       have hem := (Finset.card_le_card him).trans (Finset.card_union_le _ _)
       omega

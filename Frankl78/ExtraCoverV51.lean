@@ -34,7 +34,7 @@ theorem extra_cover {P : Family α} {S W T : Finset α} {t : ℕ} (hs : S⊆W) (
     rw [Finset.inter_assoc,Finset.inter_eq_right.mpr hw] at hh
     exact Finset.mem_image.mpr ⟨C,Finset.mem_filter.mpr ⟨hC,hh⟩,rfl⟩
   have hh := (Finset.card_le_card hsub).trans (show (occupied K J).card ≤ K.card from Finset.card_image_le)
-  rw [Finset.card_insert_of_not_mem htn,Finset.card_powersetCard] at hh
+  rw [Finset.card_insert_of_notMem htn,Finset.card_powersetCard] at hh
   omega
 
 theorem bonus_three (hu : UC A) (hQ : ∀ i∈J, Threshold A i (Q i)) {t : ℕ}
@@ -89,7 +89,7 @@ theorem bonus_three (hu : UC A) (hQ : ∀ i∈J, Threshold A i (Q i)) {t : ℕ}
       exact ⟨y,Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp
         (show y∈traceOf J T by rw [Finset.mem_singleton.mp htd];exact hy)).1,Finset.mem_insert_self _ _⟩⟩)
   change P.card+S.card.choose 2+1≤(insert y S).card*t at hh
-  rw [Finset.card_insert_of_not_mem hys,hs] at hh
+  rw [Finset.card_insert_of_notMem hys,hs] at hh
   exact hh
 
 theorem bonus_five (hu : UC A) (h0 : ∅∈A) (hQ : ∀ i∈J, Threshold A i (Q i)) {t : ℕ}

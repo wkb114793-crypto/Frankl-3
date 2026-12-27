@@ -256,7 +256,7 @@ theorem four_packing {β : Type*} [DecidableEq β] (C : Finset β)
     have hsum : W'.card + (G r).card = W.card := by
       rw [← Finset.card_union_of_disjoint hd',hu]
     have hr4 := hc r hr
-    rw [Finset.card_insert_of_not_mem hn]
+    rw [Finset.card_insert_of_notMem hn]
     omega
 
 /-- General chain inequality. C consists of the noninitial vertices in a

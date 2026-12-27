@@ -90,7 +90,7 @@ theorem quad_diameter_v49 {U : Finset α} (hU : U.card=10)
     apply Finset.mem_union.mpr
     refine Or.inr (Finset.mem_image.mpr ⟨x,(hf C hC).2 hxC,?_⟩)
     exact Finset.eq_of_subset_of_card_le (Finset.insert_subset hxC hsC)
-      (by rw [Finset.card_insert_of_not_mem hxAB];omega)
+      (by rw [Finset.card_insert_of_notMem hxAB];omega)
   have ht := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
   rw [Finset.card_powersetCard,h5] at ht
   have hi := Finset.card_image_le (s:=U) (f:=fun x => insert x (A∩B))
@@ -121,7 +121,7 @@ theorem quad_large_union_v49 {U A D : Finset α}
   have hxD : x∈D := by rw [←he]; exact Finset.mem_union.mpr (Or.inl hxC)
   refine Finset.mem_image.mpr ⟨x, Finset.mem_sdiff.mpr ⟨hd hxD,hxX⟩,?_⟩
   exact Finset.eq_of_subset_of_card_le (Finset.insert_subset hxC hCX)
-    (by rw [Finset.card_insert_of_not_mem hxX];omega)
+    (by rw [Finset.card_insert_of_notMem hxX];omega)
 
 /-- One exceptional union of rank six through eight still bounds the
 number of four-sets. The statement only counts physical members of F. -/

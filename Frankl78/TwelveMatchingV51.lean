@@ -44,7 +44,7 @@ theorem twelve_quad_tangent_v51 (R : Root F) (hn : (activeGround F).card=12)
     rw [he]
     by_cases h0 : (∅ : Finset α)∈H
     · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-    · rw [Finset.erase_eq_of_not_mem h0]
+    · rw [Finset.erase_eq_of_notMem h0]
   have hq : (∑ A∈H,∑ T∈C,quadCutV51 (actualCrownV23 F) T A) ≤
       41*(∑ A∈G,(A.card-5)) := by
     rw [←heq,Finset.mul_sum]

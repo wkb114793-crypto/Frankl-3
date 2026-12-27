@@ -135,6 +135,6 @@ theorem TraceCover.witness (c : TraceCover A J Q C) {t : ℕ}
       (Finset.union_subset hl hr)
   have hh := (Finset.card_le_card hsub).trans hyc
   rw [Finset.card_union_of_disjoint hdis,Finset.card_union_of_disjoint hlr] at hh
-  simp only [Finset.card_insert_of_not_mem (show B∉({E}:Family α) by simp [hne]),Finset.card_singleton] at hh
+  simp only [Finset.card_insert_of_notMem (show B∉({E}:Family α) by simp [hne]),Finset.card_singleton] at hh
   omega
 end Frankl78.Low51

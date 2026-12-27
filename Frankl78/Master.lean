@@ -47,7 +47,7 @@ theorem normalize_empty_replacement {F : Family α} (hS : StrictCounterexample F
   have hnot : (∅ : Finset α) ∉ F.erase R := fun h => he (Finset.mem_erase.mp h).2
   have hGcard : G.card = F.card := by
     change (insert (∅ : Finset α) (F.erase R)).card = F.card
-    rw [Finset.card_insert_of_not_mem hnot]
+    rw [Finset.card_insert_of_notMem hnot]
     exact Finset.card_erase_add_one hRF
   have hsub : ∀ x, Active G x → Active F x := by
     rintro x ⟨T,hT,hx⟩

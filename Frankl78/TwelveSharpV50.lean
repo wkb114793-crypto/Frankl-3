@@ -193,7 +193,7 @@ theorem root_twelve_sharp_v50 (R : Root F) (hn : (activeGround F).card=12)
         rw [heg]
         by_cases h0 : (∅ : Finset α)∈ordinaryResidual F
         · simpa using (Finset.sum_erase_add _ (fun A : Finset α=>A.card-5) h0).symm
-        · rw [Finset.erase_eq_of_not_mem h0]
+        · rw [Finset.erase_eq_of_notMem h0]
       rw [he]
       have ht : (∑ A∈G, ((A.card-5) + (if 5≤A.card then 1 else 0))) =
           ∑ A∈G,(A.card-4) := by

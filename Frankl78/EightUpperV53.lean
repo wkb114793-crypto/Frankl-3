@@ -83,7 +83,7 @@ theorem more_rank (e : ℕ) (he5 : e≤5) {H K Z : Family α} {V : Finset α}
       have hz' : Z.card ≤ (Z.erase ∅).card+1 := by
         by_cases h : (∅:Finset α)∈Z
         · exact (Finset.card_erase_add_one h).symm.le
-        rw [Finset.erase_eq_of_not_mem h];omega
+        rw [Finset.erase_eq_of_notMem h];omega
       omega
     have hpair := binary_square_v51 hu
     let P := H.filter (fun X=>X.card=2)

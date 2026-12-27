@@ -117,7 +117,7 @@ theorem eight_budget_v48 (R : Root F) (hn : (activeGround F).card=8) :
     · exact hS h
   have hsc : S.card=W.card := Finset.card_image_of_injOn
     (fun _ ha _ hb e => crown_erase_injective U (hw ha) (hw hb) e)
-  have hbc : B.card=S.card+1 := Finset.card_insert_of_not_mem ht
+  have hbc : B.card=S.card+1 := Finset.card_insert_of_notMem ht
   have hbr : crownRankSum B=8+S.card*7 := by
     unfold crownRankSum B
     rw [Finset.sum_insert ht,hU,Finset.sum_congr rfl hr]

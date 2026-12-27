@@ -83,7 +83,7 @@ theorem TraceCover.proper (c : TraceCover A J Q C) {T : Finset α} (ht : T∈A)
   have h2 : C.card ≤ (C.erase q).card+1 := by
     by_cases h : q∈C
     · exact (Finset.card_erase_add_one h).symm.le
-    · simp [Finset.erase_eq_of_not_mem h]
+    · simp [Finset.erase_eq_of_notMem h]
   omega
 
 theorem TraceCover.realize (c : TraceCover A J Q C) (hu : UC A) (h0 : ∅∈A)

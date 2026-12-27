@@ -73,7 +73,7 @@ theorem rank_four_no_lower_v17 {A : Family α} {J : Finset α} {Q : α→Finset 
     refine Finset.mem_filter.mpr ⟨incoming_erase_mem_v17 hB hii (by omega),?_⟩
     exact Finset.mem_erase.mpr ⟨Ne.symm (Finset.mem_erase.mp hi).1,hCB hb'.2⟩
   have h := Finset.card_le_card hs
-  rw [Finset.card_insert_of_not_mem hCnot,Finset.card_insert_of_not_mem hBP,hPc] at h
+  rw [Finset.card_insert_of_notMem hCnot,Finset.card_insert_of_notMem hBP,hPc] at h
   have hcapb := hcap b hb'.1
   change (column (properUnselected A J Q) b).card≤4 at hcapb
   omega

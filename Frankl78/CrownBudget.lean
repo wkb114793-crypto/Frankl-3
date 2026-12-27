@@ -58,14 +58,14 @@ theorem root_link_count_v25 {F : Family α} (R : Root F) (hs : R.k≤R.h+8) :
       have hcap := root_pred_card_v23 R hs p.2
       have hn : p.2∉impPredV23 F p.2 := fun h=>(mem_impPred_v23.mp h).2.1 rfl
       have hc : (missingV23 F p.2).card=2 := by
-        unfold missingV23; rw [Finset.card_insert_of_not_mem hn]; omega
+        unfold missingV23; rw [Finset.card_insert_of_notMem hn]; omega
       exact Finset.mem_image.mpr ⟨p.2,Finset.mem_filter.mpr ⟨hp2,hc⟩,rfl⟩
     · intro hA
       obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hA
       obtain ⟨hvG,hc⟩ := Finset.mem_filter.mp hv
       have hn : v∉impPredV23 F v := fun h=>(mem_impPred_v23.mp h).2.1 rfl
       unfold missingV23 at hc
-      rw [Finset.card_insert_of_not_mem hn] at hc
+      rw [Finset.card_insert_of_notMem hn] at hc
       obtain ⟨p,hp⟩ := Finset.card_pos.mp (show 0<(impPredV23 F v).card by omega)
       obtain ⟨hpG,hi⟩ := mem_impPred_v23.mp hp
       exact Finset.mem_image.mpr ⟨(p,v),mem_crown_edge_v25.mpr ⟨hpG,hvG,hi⟩,rfl⟩
@@ -175,7 +175,7 @@ theorem root_no_links_small_span_v25 {F : Family α} (R : Root F) (hs : R.k<R.h+
   classical
   have hspan : R.k≤R.h+8 := by omega
   have hzero : crownSourcesV25 F=∅ := by
-    apply Finset.eq_empty_iff_forall_not_mem.mpr
+    apply Finset.eq_empty_iff_forall_notMem.mpr
     intro x hx
     obtain ⟨hx,y,hy⟩ := mem_crown_source_v25.mp hx
     have h := root_imp_gap_v23 R (mem_activeGround.mp hx) (mem_impSucc_v23.mp hy).2

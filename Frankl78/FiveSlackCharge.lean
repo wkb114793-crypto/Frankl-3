@@ -59,7 +59,7 @@ theorem rank_insert_v17 {J B : Finset α} {i : α} (hi : i∈J) (hn : i∉B) :
       · exact ⟨hi,Or.inl rfl⟩
       · exact ⟨h.1,Or.inr h.2⟩
   unfold traceRankV17
-  rw [he,Finset.card_insert_of_not_mem]
+  rw [he,Finset.card_insert_of_notMem]
   exact fun h=>hn (Finset.mem_filter.mp h).2
 
 theorem rank_erase_v17 {J B : Finset α} {i : α} (hi : i∈J) (hb : i∈B) :
@@ -151,7 +151,7 @@ theorem incoming_three_v17 {A : Family α} {J : Finset α} {Q : α→Finset α}
       refine Finset.mem_filter.mpr ⟨incoming_erase_mem_v17 hB (hD hi) (by omega),?_⟩
       exact Finset.mem_erase.mpr ⟨fun e=>hnb (e.symm ▸ hi),(Finset.mem_filter.mp hb).2⟩
   have hc := Finset.card_le_card hsub
-  rw [Finset.card_insert_of_not_mem hBP,hPc] at hc
+  rw [Finset.card_insert_of_notMem hBP,hPc] at hc
   have hf := hcap b (Finset.mem_filter.mp hb).1
   change (column (properUnselected A J Q) b).card≤4 at hf
   omega

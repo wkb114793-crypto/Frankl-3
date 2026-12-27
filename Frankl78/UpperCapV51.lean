@@ -83,7 +83,7 @@ theorem unused_rank_slack_v51 (e : ℕ) {H K Z : Family α} {V : Finset α}
       have hz' : Z.card ≤ (Z.erase ∅).card+1 := by
         by_cases h : (∅:Finset α)∈Z
         · exact (Finset.card_erase_add_one h).symm.le
-        rw [Finset.erase_eq_of_not_mem h];omega
+        rw [Finset.erase_eq_of_notMem h];omega
       omega
     rw [Finset.not_nonempty_iff_eq_empty.mp hl0];simp
   have hsum : (∑ S∈K,(2+(if 3≤S.card then 1 else 0) : ℕ)) ≤

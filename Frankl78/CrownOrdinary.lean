@@ -57,7 +57,7 @@ theorem ordinary_crown_card (U : Finset α) : (ordinaryCrown U).card=U.card+1 :=
     obtain ⟨x,hx,he⟩ := Finset.mem_image.mp h
     have hm : x∈U.erase x := he.symm ▸ hx
     simpa using hm
-  rw [Finset.card_insert_of_not_mem hn,Finset.card_image_of_injOn (crown_erase_injective U)]
+  rw [Finset.card_insert_of_notMem hn,Finset.card_image_of_injOn (crown_erase_injective U)]
 
 theorem ordinary_crown_freq {U : Finset α} {x : α} (hx : x∈U) :
     freq (ordinaryCrown U) x=U.card := by
